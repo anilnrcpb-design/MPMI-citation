@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0">
+  <info>
+    <title>MPMI Journal Style</title>
+    <id>http://www.zotero.org/styles/mpmi-journal</id>
+    <link href="http://www.zotero.org/styles/mpmi-journal" rel="self"/>
+    <author>
+      <name>Copilot</name>
+    </author>
+    <category citation-format="author-date"/>
+    <category field="biology"/>
+    <updated>2024-04-01T00:00:00+00:00</updated>
+  </info>
+  <macro name="author">
+    <names variable="author">
+      <name and="text" delimiter=", " initialize-with=""/>
+    </names>
+  </macro>
+  <macro name="issued">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+  <macro name="title">
+    <text variable="title"/>
+  </macro>
+  <macro name="container-title">
+    <text variable="container-title" form="short" font-style="italic"/>
+  </macro>
+  <macro name="volume">
+    <group>
+      <text variable="volume"/>
+      <text value=":"/>
+      <text variable="page"/>
+    </group>
+  </macro>
+  <citation>
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=" ">
+        <text macro="author"/>
+        <text macro="issued"/>
+      </group>
+    </layout>
+  </citation>
+  <bibliography>
+    <sort>
+      <key variable="author"/>
+      <key variable="issued"/>
+    </sort>
+    <layout hanging-indent="true" delimiter=". ">
+      <text macro="author"/>
+      <text macro="issued" prefix=". "/>
+      <text macro="title" prefix=". "/>
+      <text macro="container-title" prefix=". "/>
+      <text macro="volume" prefix=" "/>
+    </layout>
+  </bibliography>
+</style>
